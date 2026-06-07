@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>LOVE HACK SYSTEM</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ffcc;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+/* LOGIN */
+#login{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    gap:10px;
+}
+
+/* SYSTEM */
+#system{
+    display:none;
+    position:absolute;
+    inset:0;
+    padding:20px;
+}
+
+/* TERMINAL */
+#log{
+    white-space:pre-wrap;
+    font-size:13px;
+    line-height:1.3;
+}
+
+/* BUTTONS */
+.btn{
+    padding:10px;
+    margin:5px;
+    border:1px solid #00ffcc;
+    background:black;
+    color:#00ffcc;
+    cursor:pointer;
+    position:relative;
+    z-index:10;
+}
+
+/* OVERLOAD BUTTON BOOST VISIBILITY */
+.btn.overload{
+    border:2px solid white;
+    color:white;
+    box-shadow:0 0 15px white;
+    font-weight:bold;
+}
+
+/* HEART */
+#heart{
+    position:absolute;
+    left:50%;
+    top:60%;
+    transform:translate(-50%,-50%);
+    font-size:50px;
+    transition:0.4s;
+}
+
+/* VIRUS OVERLAY (moins rouge agressif) */
+#virusOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(255,0,0,0.25);
+    opacity:0;
+    pointer-events:none;
+    transition:0.5s;
+}
+
+/* FINAL */
+#final{
+    display:none;
+    position:absolute;
+    inset:0;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+}
+
+/* 💬 MESSAGES */
+.loveMsg{
+    position:absolute;
+    max-width:320px;
+    padding:12px 14px;
+    background:rgba(0,0,0,0.85);
+    border:1px solid #00ffcc;
+    color:white;
+    font-size:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 12px rgba(0,255,204,0.2);
+    animation:fade 9s forwards;
+}
+
+/* disparition lente */
+@keyframes fade{
+    0%{opacity:1; transform:scale(1);}
+    100%{opacity:0; transform:translateY(-25px);}
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{transform:translateY(-50px);}
+    to{transform:translateY(110vh);}
+}
+
+/* SHAKE */
+@keyframes shake{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(2px,-1px);}
+    50%{transform:translate(-2px,1px);}
+    75%{transform:translate(1px,2px);}
+    100%{transform:translate(0,0);}
+}
+
+.shake{
+    animation:shake 0.12s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h1>💻 LOVE HACK SYSTEM</h1>
+    <input type="date" id="date">
+    <button onclick="boot()">ENTER</button>
+</div>
+
+<!-- SYSTEM -->
+<div id="system">
+    <div id="log"></div>
+
+    <div>
+        <button class="btn" onclick="startHack()">START HACK</button>
+        <button class="btn" onclick="virus()">RUN VIRUS</button>
+        <button class="btn overload" onclick="explode()">💥 OVERLOAD</button>
+    </div>
+
+    <div id="heart">❤️</div>
+</div>
+
+<!-- FINAL -->
+<div id="final">
+    <h1 id="t"></h1>
+    <h2 id="s"></h2>
+</div>
+
+<div id="virusOverlay"></div>
+
+<script>
+
+const KEY="2025-12-29";
+
+/* BOOT */
+function boot(){
+
+    let d=document.getElementById("date").value;
+
+    if(d!==KEY){
+        document.getElementById("login").innerHTML=
+        "<h2>❌ ACCESS DENIED</h2><p>hint: 29/12/2025</p>";
+        return;
+    }
+
+    document.getElementById("login").style.display="none";
+    document.getElementById("system").style.display="block";
+
+    log("SYSTEM ONLINE...");
+}
+
+/* LOG */
+function log(t){
+
+    document.getElementById("log").innerHTML += t+"\n";
+
+    document.getElementById("system").classList.add("shake");
+    setTimeout(()=>{
+        document.getElementById("system").classList.remove("shake");
+    },120);
+}
+
+/* HACK */
+function startHack(){
+
+    let lines=[
+        "[SCAN] memory check...",
+        "[SCAN] firewall...",
+        "[OK] system stable...",
+        "[INJECT] access granted...",
+        "[TRACE] connection open...",
+        "[SYSTEM] running...",
+        "[WARNING] emotional layer...",
+        "[OVERRIDE] level 1...",
+        "[OVERRIDE] level 2..."
+    ];
+
+    let i=0;
+
+    let t=setInterval(()=>{
+
+        log(lines[i]);
+        i++;
+
+        if(i>=lines.length){
+            clearInterval(t);
+        }
+
+    },180);
+}
+
+/* VIRUS */
+function virus(){
+
+    let overlay=document.getElementById("virusOverlay");
+
+    let steps=[
+        "[VIRUS] init...",
+        "[VIRUS] spreading...",
+        "[VIRUS] corruption...",
+        "[VIRUS] UI damage...",
+        "[VIRUS] LOVE CORE"
+    ];
+
+    let i=0;
+
+    let t=setInterval(()=>{
+
+        log(steps[i]);
+
+        overlay.style.opacity = 0.12 * i;
+
+        i++;
+
+        if(i>=steps.length){
+            clearInterval(t);
+        }
+
+    },400);
+}
+
+/* 💖 MESSAGES AMOUR (ULTRA VARIÉS) */
+const loveTexts=[
+"💖 Tu es mon endroit préféré",
+"🌸 Avec toi tout devient plus doux",
+"💞 Je me sens bien quand tu es là",
+"🧸 Tu es mon calme dans le chaos",
+"✨ Tu rends tout plus simple",
+"💖 Je t’aime sans vraiment comprendre pourquoi",
+"🌙 Tu es une évidence",
+"🌸 J’aime la façon dont tu existes",
+"💞 Tu fais battre mon cœur différemment",
+"🧸 Même les silences avec toi sont beaux",
+"✨ Tu rends mes journées meilleures",
+"💖 Je pourrais te choisir encore et encore",
+"🌸 Tu es mon plus beau hasard",
+"💞 Tu rends tout plus vivant",
+"🧸 Je pense à toi souvent"
+];
+
+let lastMsg=-1;
+
+/* positions espacées */
+function spawnLoveMessage(){
+
+    let i;
+    do {
+        i=Math.floor(Math.random()*loveTexts.length);
+    } while(i===lastMsg);
+
+    lastMsg=i;
+
+    let m=document.createElement("div");
+    m.className="loveMsg";
+    m.innerHTML=loveTexts[i];
+
+    /* 🔥 positions mieux espacées */
+    let x = Math.random()*70 + 10;
+    let y = Math.random()*70 + 10;
+
+    m.style.left=x+"vw";
+    m.style.top=y+"vh";
+
+    document.body.appendChild(m);
+
+    setTimeout(()=>m.remove(),9000);
+}
+
+/* 💥 FINAL */
+function explode(){
+
+    document.getElementById("system").style.display="none";
+    document.getElementById("final").style.display="flex";
+
+    document.getElementById("t").innerHTML="💖 SYSTEM OVERFLOW";
+
+    setTimeout(()=>{
+        document.getElementById("s").innerHTML="Le système change...";
+    },1200);
+
+    setTimeout(()=>{
+        document.getElementById("s").innerHTML="...en amour 💖";
+    },2800);
+
+    /* LOOP HEARTS */
+    setInterval(()=>{
+
+        for(let i=0;i<8;i++){
+
+            let h=document.createElement("div");
+            h.className="heart";
+            h.innerHTML="💖";
+            h.style.left=Math.random()*100+"vw";
+            h.style.fontSize=(15+Math.random()*20)+"px";
+            h.style.animationDuration=(2+Math.random()*3)+"s";
+
+            document.body.appendChild(h);
+            setTimeout(()=>h.remove(),5000);
+        }
+
+    },350);
+
+    /* LOVE MESSAGES LOOP */
+    setInterval(spawnLoveMessage,1400);
+}
+
+</script>
+
+</body>
+</html>
